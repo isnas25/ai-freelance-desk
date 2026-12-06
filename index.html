@@ -63,6 +63,7 @@ label{display:grid;gap:5px;margin-bottom:11px;font-size:13px;font-weight:650}inp
 <script>
 const nav=document.querySelector('nav'), screen=document.querySelector('#screen'), message=document.querySelector('#message');
 let state, page='Projects', draftBudget, draftNote;
+const staticPreview=location.hostname.endsWith('.github.io');
 const pages=['Projects','Studio','Client','Freelancer','Admin','Reports'];
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const opts=(rows,key='id',name='name')=>rows.map(r=>'<option value="'+esc(r[key])+'">'+esc(r[name])+'</option>').join('');
@@ -246,6 +247,9 @@ function render() {
         card('Freelancer activity',table(state.freelancerActivity,[['name','Freelancer'],['country','Country'],['proposals','Proposals'],['assignments','Assignments'],['rating','Rating']]))+card('Client and service activity',table(state.clientServiceActivity,[['client','Client'],['service','Service'],['ai_area','AI area'],['projects','Projects'],['completed','Completed'],['confirmed_paid','Paid']]))+card('Payment summary',balanceTable())+card('Payments by date','<form data-action="report">'+field('from','From','date')+field('to','To','date')+'<button>Run report</button></form><div id="report-result" aria-live="polite"></div>');
       break;
   }
+  if(staticPreview) {
+    for(const form of screen.querySelectorAll('form[data-action]:not([data-action=report])')) form.querySelector('button').disabled=true;
+  }
 }
 async function request(url,options) {
   const response=await fetch(url,options);
@@ -275,10 +279,14 @@ screen.addEventListener('submit',async event=>{
   const action=event.target.dataset.action;
   try {
     if(action==='report') {
-      const data=await request('/report?'+new URLSearchParams(formData));
+      const from=formData.get('from'), to=formData.get('to');
+      if(from>to) throw new Error('Choose an end date on or after the start date.');
+      const rows=staticPreview?state.paymentRecords.filter(row=>row.recorded>=from&&row.recorded<=to):null;
+      const data=staticPreview?{rows,total:rows.reduce((sum,row)=>sum+row.amount,0)}:await request('/report?'+new URLSearchParams(formData));
       const result=document.querySelector('#report-result');
       if(result) result.innerHTML='<p>Total received: '+esc(data.total)+'</p>'+table(data.rows,[['recorded','Date'],['title','Project'],['amount','Amount']]);
     } else {
+      if(staticPreview) throw new Error('Start the local PostgreSQL app to save changes.');
       state=await request('/change',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(formData),action,skills:formData.getAll('skills')})});
       if(action==='post') draftBudget=undefined;
       if(action==='propose') draftNote=undefined;
@@ -294,11 +302,22 @@ if (location.protocol==='file:' || location.port==='5500') {
   document.querySelector('#browse').disabled=true;
   notify('Start the Node.js app server to load projects and use the workspace.',true);
   screen.innerHTML=card('Run AI Freelance Desk','<p>In VS Code, open Terminal and run <code>node server.mjs</code>. Then open the address printed in the terminal.</p><p><a href="http://127.0.0.1:8787/" style="color:var(--mint)">Open the default app address</a></p>');
+} else if(staticPreview) {
+  document.querySelector('.live').lastChild.textContent='Public preview';
+  request('./preview-data.json').then(data=>{
+    state=data;
+    const notice=document.createElement('p');
+    notice.className='card';
+    notice.textContent='Public preview using fictional sample data. Browse projects, try the Studio tools, and view reports. To save changes, run the Node.js and PostgreSQL app using the repository README.';
+    nav.insertAdjacentElement('beforebegin',notice);
+    render();
+  }).catch(error=>notify(error.message,true));
 } else {
   request('/data').then(data=>{state=data;render()}).catch(error=>notify(error.message,true));
 }
 </script>
 </html>
+
 
 
 

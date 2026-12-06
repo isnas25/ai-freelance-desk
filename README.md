@@ -38,3 +38,7 @@ The 3D wireframe is drawn locally with Canvas and respects reduced-motion settin
 This local prototype uses fictional data, user profile selectors and append-only payment records. It does not process real payments. DEMO.md contains the six-member recording plan.
 
 
+
+## Public GitHub Pages preview
+
+GitHub Pages loads the fictional data in preview-data.json. It supports browsing projects, quote calculation, proposal drafting, and sample reports. Use the local PostgreSQL app to save records and run the database procedures.
