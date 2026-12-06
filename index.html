@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Freelance Desk</title>
+<style>
+:root{color-scheme:dark;--bg:#080e1c;--panel:#101a30;--edge:#293955;--muted:#a9acc5;--text:#f4f4ff;--accent:#b5a2ff;--mint:#84edcf}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#18284b 0,transparent 49rem),var(--bg);color:var(--text);font:15px/1.55 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+.shell,main{width:min(1232px,calc(100% - 56px));margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;padding:24px 0 20px;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-size:16px;font-weight:750;letter-spacing:-.025em}
+.brand-mark{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:linear-gradient(145deg,#d4c4ff,#865aea);box-shadow:0 6px 20px #986bff4d;color:#24134b;font-size:21px}
+.live{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.live i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.hero{position:relative;display:grid;align-items:center;min-height:303px;overflow:hidden;isolation:isolate;padding:38px clamp(24px,5vw,70px);border:1px solid #394a78;border-radius:25px;background:radial-gradient(ellipse at 81% 52%,#253d78 0,transparent 50%),linear-gradient(120deg,#10162d,#1a254c 65%,#131d37);box-shadow:0 20px 65px #03040b55,inset 0 1px 0 #ffffff12}
+.hero::before{content:"";position:absolute;inset:40% -12% -69%;z-index:-1;background:linear-gradient(#c3a4ff28 1px,transparent 1px),linear-gradient(90deg,#c3a4ff28 1px,transparent 1px);background-size:42px 42px;transform:perspective(370px) rotateX(59deg);mask-image:radial-gradient(ellipse at center,#000 7%,transparent 72%)}
+.hero-content{position:relative;z-index:2;max-width:580px}
+.eyebrow{margin:0 0 10px;color:#d1beff;font-size:11px;font-weight:750;letter-spacing:.19em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}h1{margin-bottom:12px;font-size:clamp(37px,5.2vw,69px);line-height:1.02;letter-spacing:-.063em;text-wrap:balance}
+.hero-copy{max-width:390px;color:#ded5ee;margin-bottom:22px;font-size:15px}
+.hero-button{display:inline-flex;align-items:center;gap:24px;background:#e6dbff;color:#241645;font-weight:750}
+ .scene{position:absolute;right:2%;top:2%;width:49%;height:96%;pointer-events:none}
+ .scene canvas{width:100%;height:100%;display:block}
+ .metric-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+ .metric{background:linear-gradient(145deg,#142443,#111a31);border:1px solid #303c63;border-radius:14px;padding:14px 17px}
+ .metric strong{display:block;font-size:clamp(19px,3vw,30px);letter-spacing:-.04em;color:#f8fbff}
+ .metric span{font-size:13px;color:#b7c4df}
+ .studio-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px}
+ .estimate{font-size:27px;color:#a0e6ff;font-weight:750}
+ .hero h1{background:linear-gradient(110deg,#f7fbff 12%,#a5dcff 54%,#c9aaff);background-clip:text;color:transparent}
+ .hero-button{background:linear-gradient(110deg,#6375da,#86d6fb);color:#101626}
+ .secondary{background:#263456;color:#dbe9ff;border:1px solid #4c5d88;margin-left:8px}
+ @media(max-width:600px){.metric-strip{grid-template-columns:repeat(2,1fr)}.scene{right:-22%;width:75%;opacity:.55}.secondary{margin:8px 0 0}}
+main{padding:22px 0 70px}nav{display:flex;gap:5px;overflow:auto;padding:5px;background:#141624;border:1px solid var(--edge);border-radius:14px;width:max-content;max-width:100%}button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid transparent;border-radius:9px;background:#b5a2ff;color:#21193e;padding:9px 15px;font-weight:700;transition:background .2s,transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 6px 18px #0003}button:active{transform:translateY(0)}button:disabled{opacity:.55;cursor:wait}nav button{white-space:nowrap;background:transparent;color:var(--muted)}nav button[aria-current=true]{background:#30264e;color:#eee6ff;border-color:#534174}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+#message{margin:0;color:var(--mint)}#message:not(:empty){margin:12px 0}#message.error{color:#ff9caa}
+#screen{padding-top:24px;scroll-margin-top:15px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:16px}.section-head h2{margin:0}.section-head p{margin:3px 0 0;color:var(--muted)}.section-head input{width:min(100%,245px)}
+h2{font-size:29px;letter-spacing:-.035em;margin-bottom:17px}h3{font-size:17px;letter-spacing:-.015em;margin-bottom:11px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:15px;margin-bottom:15px}
+.card{background:linear-gradient(145deg,#172744,var(--panel));border:1px solid var(--edge);border-radius:16px;padding:19px;margin:0 0 14px;box-shadow:0 8px 19px #0002;transition:transform .24s,border-color .24s,box-shadow .24s}
+.grid>.card{margin:0}.board .card:hover{transform:perspective(900px) rotateX(3deg) translateY(-4px);border-color:#6d5d9f;box-shadow:0 16px 28px #0604107d}
+.card p{color:var(--muted);margin:10px 0}.card-meta{color:var(--muted);display:flex;justify-content:space-between;gap:10px;font-size:13px}.card-meta strong{color:#e6dafd}.card h3{margin-top:10px}.tag{display:inline-block;background:#2a2444;color:#dfcdff;padding:3px 9px;border-radius:25px;font-size:11px;font-weight:700}.tag.open{background:#193c36;color:#9cf4d8}.tag.complete{background:#292e43;color:#c9d4f4}
+label{display:grid;gap:5px;margin-bottom:11px;font-size:13px;font-weight:650}input,select,textarea{width:100%;border:1px solid #3d425a;border-radius:8px;padding:8px 10px;background:#111321;color:var(--text)}textarea{min-height:72px}table{width:100%;border-collapse:collapse}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--edge)}th{color:#d3c7f7;font-size:13px}.scroll{overflow:auto}small{color:var(--muted)}
+@media(max-width:760px){.shell,main{width:calc(100% - 28px)}.hero{padding:30px 23px;min-height:285px}.hero-content{max-width:78%}.scene{right:-10%;opacity:.6}.section-head{align-items:stretch;flex-direction:column}.section-head input{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<div class="shell">
+  <div class="top"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span>AI Freelance Desk</div><span class="live"><i aria-hidden="true"></i>Project workspace</span></div>
+  <header class="hero">
+    <div class="hero-content"><p class="eyebrow">AI Freelance Desk</p><h1>AI project studio</h1><p class="hero-copy">Scope an AI project, compare freelancer proposals, and track work and payments from one workspace.</p><button class="hero-button" id="browse" type="button">Browse projects <span aria-hidden="true">↓</span></button> <button class="secondary" id="studio-link" type="button">Estimate a quote</button></div>
+    <div class="scene" aria-hidden="true"><canvas id="neural-core"></canvas></div>
+  </header>
+</div>
+<main>
+<nav aria-label="Workspace"></nav>
+<section id="metrics" class="metric-strip" aria-label="Project statistics" hidden></section>
+<p id="message" role="status"></p>
+<section id="screen"></section>
+</main>
+<script>
+const nav=document.querySelector('nav'), screen=document.querySelector('#screen'), message=document.querySelector('#message');
+let state, page='Projects', draftBudget, draftNote;
+const pages=['Projects','Studio','Client','Freelancer','Admin','Reports'];
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opts=(rows,key='id',name='name')=>rows.map(r=>'<option value="'+esc(r[key])+'">'+esc(r[name])+'</option>').join('');
+const select=(name,label,rows,key='id',caption='name',multiple=false)=>'<label>'+label+'<select name="'+name+'" '+(multiple?'multiple':'required')+'>'+opts(rows,key,caption)+'</select></label>';
+const field=(name,label,type='text',min=1)=>'<label>'+label+'<input name="'+name+'" type="'+type+'" '+(type==='number'?' min="'+min+'" step="1"':'')+' required></label>';
+const optionalField=(name,label,type='text',min=0)=>'<label>'+label+'<input name="'+name+'" type="'+type+'" '+(type==='number'?'min="'+min+'" step="1"':'')+'></label>';
+const contactFields=()=>optionalField('email','Email','email')+optionalField('country','Country');
+const area=(name,label)=>'<label>'+label+'<textarea name="'+name+'" required></textarea></label>';
+const card=(title,content)=>'<article class="card"><h3>'+title+'</h3>'+content+'</article>';
+const form=(action,title,body)=>card(title,'<form data-action="'+action+'">'+body+'<button>'+title+'</button></form>');
+const grid=parts=>'<div class="grid">'+parts.join('')+'</div>';
+const table=(rows,columns)=>rows.length?'<div class="scroll"><table><thead><tr>'+columns.map(([k,t])=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+columns.map(([k])=>'<td>'+esc(r[k]??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p>No records yet.</p>';
+const clients=()=>select('client','Client',state.clients);
+const freelancers=()=>select('freelancer','Freelancer',state.freelancers);
+const project=(label,rows)=>select('project',label,rows,'id','title');
+const review=(direction,people)=>form('review','Review as '+direction.toLowerCase(),
+  '<input type="hidden" name="direction" value="'+direction+'">'+select('actor',direction,people)+
+  project('Completed project',state.projects.filter(r=>r.status==='Complete'))+
+  '<label>Rating<select name="rating">'+[5,4,3,2,1].map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+area('comment','Review'));
+const balanceTable=()=>table(state.balances,[['title','Project'],['agreed','Agreed'],['paid','Paid'],['balance','Outstanding'],['status','Payment status']]);
+
+function renderProjects(query='') {
+  const term=query.trim().toLowerCase();
+  const projects=state.projects.filter(project=>[project.title,project.category,project.status].some(value=>value.toLowerCase().includes(term)));
+  document.querySelector('#project-count').textContent=projects.length+' '+(projects.length===1?'project':'projects');
+  document.querySelector('#project-list').innerHTML=projects.map(project=>{
+    const skills=state.requiredSkills.filter(skill=>skill.project===project.id).map(skill=>skill.name).join(', ');
+    return '<article class="card"><span class="tag '+esc(project.status.toLowerCase())+'">'+esc(project.status)+'</span><h3>'+esc(project.title)+'</h3><div class="card-meta"><span>'+esc([project.category,project.ai_area].filter(Boolean).join(' · '))+'</span><strong>'+esc(project.budget.toLocaleString('en'))+' budget</strong></div><p>'+esc(project.description)+'</p><small>'+esc(skills||'No required skills specified')+(project.deadline?' · Due '+esc(project.deadline):'')+'</small></article>';
+  }).join('')||'<p>No projects match your search.</p>';
+}
+document.querySelector('#browse').addEventListener('click',()=>{
+  if (!state) return;
+  page='Projects';
+  notify('');
+  render();
+  screen.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+});
+
+function showPage(next) {
+  if (!state) return;
+  page=next;
+  notify('');
+  render();
+  screen.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+document.querySelector('#studio-link').addEventListener('click',()=>showPage('Studio'));
+
+function showMetrics() {
+  const metrics=document.querySelector('#metrics');
+  const paid=state.balances.reduce((sum,row)=>sum+row.paid,0);
+  metrics.hidden=false;
+  metrics.innerHTML=[
+    ['Open projects',state.projects.filter(p=>p.status==='Open').length],
+    ['Active assignments',state.projects.filter(p=>p.status==='Assigned').length],
+    ['Freelancers',state.freelancers.length],
+    ['Confirmed payments',paid],
+  ].map(([label,value])=>'<div class="metric"><strong>'+value.toLocaleString('en')+'</strong><span>'+label+'</span></div>').join('');
+}
+
+function renderStudio() {
+  screen.innerHTML='<h2>Project studio</h2><div class="studio-tools">'+
+    card('Quote calculator','<form id="quote-form"><label>Hourly rate<input name="rate" type="number" min="1" max="100000" value="40" required></label><label>Hours<input name="hours" type="number" min="1" max="10000" value="24" required></label><label>Complexity<select name="complexity"><option value="1">Standard</option><option value="1.25">Advanced (+25%)</option><option value="1.5">Specialist (+50%)</option></select></label><output class="estimate" aria-live="polite"></output><p>Estimated budget in whole units.</p><button>Use as project budget</button></form>')+
+    card('Proposal draft','<form id="draft-form">'+project('Open project',state.projects.filter(row=>row.status==='Open'))+area('approach','Your proposed approach')+'<label>Estimated days<input name="days" type="number" min="1" max="365" required></label><button>Use in freelancer proposal</button></form>')+
+    '</div>';
+  const quote=document.querySelector('#quote-form');
+  const amount=()=>Math.round(Number(quote.elements.rate.value)*Number(quote.elements.hours.value)*Number(quote.elements.complexity.value));
+  const update=()=>quote.querySelector('output').textContent=quote.checkValidity()?amount().toLocaleString('en'):'—';
+  quote.addEventListener('input',update);
+  quote.addEventListener('submit',event=>{
+    event.preventDefault();
+    draftBudget=amount();
+    showPage('Client');
+    screen.querySelector('[data-action="post"] [name="title"]').focus();
+  });
+  update();
+  document.querySelector('#draft-form').addEventListener('submit',event=>{
+    event.preventDefault();
+    const data=new FormData(event.target);
+    const approach=String(data.get('approach')).trim();
+    if(!approach){notify('Enter a proposed approach.',true);return;}
+    const text='Approach: '+approach+'\nEstimated duration: '+data.get('days')+' days.';
+    if (text.length>1000){notify('Shorten the draft to 1,000 characters.',true);return;}
+    draftNote={project:data.get('project'),text};
+    showPage('Freelancer');
+    screen.querySelector('[data-action=propose] [name="quote"]').focus();
+  });
+}
+
+function drawNeuralCore() {
+  const canvas=document.querySelector('#neural-core');
+  const ctx=canvas.getContext('2d');
+  if(!ctx) return;
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const vertices=[[-1,1.618,0],[1,1.618,0],[-1,-1.618,0],[1,-1.618,0],[0,-1,1.618],[0,1,1.618],[0,-1,-1.618],[0,1,-1.618],[1.618,0,-1],[1.618,0,1],[-1.618,0,-1],[-1.618,0,1]];
+  const edges=vertices.flatMap((point,i)=>vertices.slice(i+1).map((other,j)=>[i,i+j+1,Math.hypot(...point.map((v,k)=>v-other[k]))]).filter(pair=>Math.abs(pair[2]-2)<.01));
+  let frame=0;
+  function draw(now=0) {
+    const box=canvas.getBoundingClientRect(), ratio=Math.min(devicePixelRatio,2);
+    const width=Math.round(box.width*ratio), height=Math.round(box.height*ratio);
+    if(width===0||height===0) return;
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+    ctx.clearRect(0,0,width,height);
+    const time=motion.matches?.28:now/4500;
+    const scale=Math.min(width,height)*.19, cx=width*.54, cy=height*.5;
+    function project([x,y,z],radius=1) {
+      const a=x*Math.cos(time)+z*Math.sin(time), b=z*Math.cos(time)-x*Math.sin(time);
+      const c=y*Math.cos(.47)-b*Math.sin(.47), d=b*Math.cos(.47)+y*Math.sin(.47);
+      const perspective=4.7/(4.7-d*radius);
+      return [cx+a*scale*radius*perspective,cy+c*scale*radius*perspective,d];
+    }
+    for(const tilt of [-.5,.55]) {
+      ctx.beginPath();
+      ctx.ellipse(cx,cy,scale*2.02,scale*.82,tilt,0,2*Math.PI);
+      ctx.strokeStyle='#9387ff55';ctx.lineWidth=1.2*ratio;ctx.stroke();
+    }
+    for(const [radius,color] of [[1,'#7cdcfe'],[.62,'#bc96ff']]) {
+      const points=vertices.map(point=>project(point,radius));
+      ctx.shadowBlur=10*ratio;ctx.shadowColor=color;
+      for(const [i,j] of edges){
+        const a=points[i],b=points[j];ctx.globalAlpha=(a[2]+b[2]+4)/8;
+        ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=color;ctx.lineWidth=1.2*ratio;ctx.stroke();
+      }
+      ctx.globalAlpha=1;
+      for(const [x,y] of points){ctx.beginPath();ctx.arc(x,y,2.6*ratio,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();}
+    }
+    ctx.shadowBlur=0;
+    if(!motion.matches) frame=requestAnimationFrame(draw);
+  }
+  function refresh(){cancelAnimationFrame(frame);draw(performance.now());}
+  motion.addEventListener('change',refresh);
+  new ResizeObserver(refresh).observe(canvas);
+  refresh();
+}
+drawNeuralCore();
+
+function render() {
+  showMetrics();
+  nav.innerHTML=pages.map(p=>'<button type="button" aria-current="'+(p===page)+'" data-page="'+p+'">'+p+'</button>').join('');
+  const open=state.projects.filter(r=>r.status==='Open');
+  const assigned=state.projects.filter(r=>r.status==='Assigned');
+  const proposals=state.proposals.map(row=>({...row,label:(state.projects.find(p=>p.id===row.project)?.title??'')+' · '+row.name+' · '+row.quote}));
+  switch(page) {
+    case 'Projects':
+      screen.innerHTML='<div class="section-head"><div><h2>Project board</h2><p id="project-count"></p></div><input id="project-search" type="search" aria-label="Search projects" placeholder="Search projects or categories"></div><div id="project-list" class="grid board"></div>';
+      document.querySelector('#project-search').addEventListener('input',event=>renderProjects(event.target.value));
+      renderProjects();
+      break;
+    case 'Studio':
+      renderStudio();
+      break;
+    case 'Client':
+      screen.innerHTML='<h2>Client workspace</h2>'+grid([
+        form('client','Create client profile',field('name','Organisation')+contactFields()),
+        form('renameClient','Update client profile',clients()+field('name','New name')),
+        form('post','Post project',clients()+select('service','Service',state.services)+field('title','Project title')+area('description','Requirements')+field('budget','Budget (whole units)','number')+'<label>Deadline<input type="date" name="deadline"></label>'+select('skills','Required skills (choose one or more)',state.skills,'id','name',true)),
+        form('accept','Accept proposal',clients()+select('proposal','Proposal',proposals.filter(q=>open.some(p=>p.id===q.project)),'id','label')),
+        form('complete','Complete project',clients()+project('Assigned project',assigned)),
+        form('pay','Record payment',clients()+project('Project',state.projects.filter(p=>state.balances.some(b=>b.project===p.id && b.outstanding>0)))+field('amount','Amount (whole units)','number')+'<label>Payment method<select name="method"><option>Bank transfer</option><option>Card</option><option>Platform credit</option></select></label>'),
+        review('Client',state.clients),
+      ])+card('Project payments',balanceTable());
+      if(draftBudget!=null) screen.querySelector('[data-action=post] [name=budget]').value=draftBudget;
+      break;
+    case 'Freelancer':
+      screen.innerHTML='<h2>Freelancer workspace</h2>'+grid([
+        form('freelancer','Create freelancer profile',field('name','Name')+contactFields()+optionalField('hourlyRate','Hourly rate','number',1)+optionalField('experienceYears','Years of experience','number')+optionalField('bio','Short bio')),
+        form('renameFreelancer','Update freelancer profile',freelancers()+field('name','New name')),
+        form('addSkill','Add profile skill',freelancers()+select('skill','Skill',state.skills)+'<label>Skill level<select name="proficiency"><option>Intermediate</option><option>Beginner</option><option>Advanced</option></select></label>'),
+        form('addService','Add profile service',freelancers()+select('service','Service',state.services)),
+        form('propose','Submit proposal',freelancers()+project('Open project',open)+field('quote','Quoted price (whole units)','number')+area('note','Approach and estimated duration')),
+        review('Freelancer',state.freelancers),
+      ])+card('Freelancer directory',table(state.freelancers.map(f=>({...f,...state.profiles.find(p=>p.id===f.id)})),[['name','Name'],['skills','Skills'],['services','Services'],['rating','Client rating']]));
+      if(draftNote){const proposal=screen.querySelector('[data-action=propose]');proposal.elements.project.value=draftNote.project;proposal.elements.note.value=draftNote.text;}
+      break;
+    case 'Admin':
+      screen.innerHTML='<h2>Administration</h2>'+grid([form('skill','Create skill',field('name','Skill name')),form('service','Create service',field('name','Service name')+select('aiCategory','AI area',state.categories)),form('dispute','Register support case',project('Project',state.projects)+field('subject','Subject')+area('detail','Details')),form('resolveDispute','Resolve support case',select('dispute','Open case',state.disputes.filter(d=>d.status==='Open'),'id','subject'))])+
+        card('Support register',table(state.disputes,[['title','Project'],['subject','Subject'],['status','Status'],['opened_on','Opened']]))+card('Proposal register',table(proposals.map(q=>({...q,status:q.status})),[['label','Proposal'],['note','Approach'],['status','Status']]))+
+        card('Review register',table(state.reviews,[['project','Project ID'],['direction','From'],['rating','Rating'],['comment','Comment']]));
+      break;
+    case 'Reports':
+      screen.innerHTML='<h2>Manager reports</h2>'+card('Project summary',table(state.summary,[['title','Project'],['client','Client'],['freelancer','Assigned freelancer'],['status','Status']]))+
+        card('Freelancer activity',table(state.freelancerActivity,[['name','Freelancer'],['country','Country'],['proposals','Proposals'],['assignments','Assignments'],['rating','Rating']]))+card('Client and service activity',table(state.clientServiceActivity,[['client','Client'],['service','Service'],['ai_area','AI area'],['projects','Projects'],['completed','Completed'],['confirmed_paid','Paid']]))+card('Payment summary',balanceTable())+card('Payments by date','<form data-action="report">'+field('from','From','date')+field('to','To','date')+'<button>Run report</button></form><div id="report-result" aria-live="polite"></div>');
+      break;
+  }
+}
+async function request(url,options) {
+  const response=await fetch(url,options);
+  if (!response.headers.get('content-type')?.includes('application/json')) {
+    throw new Error('The app server did not return data. In VS Code, run node server.mjs and open the address shown in the terminal.');
+  }
+  const data=await response.json();
+  if (!response.ok) throw new Error(data.error);
+  return data;
+}
+function notify(text,isError=false) {
+  message.textContent=text;
+  message.classList.toggle('error',isError);
+}
+nav.addEventListener('click',event=>{
+  if (!event.target.dataset.page) return;
+  page=event.target.dataset.page;
+  notify('');
+  render();
+});
+screen.addEventListener('submit',async event=>{
+  if (!event.target.dataset.action) return;
+  event.preventDefault();
+  const submit=event.submitter;
+  submit.disabled=true;
+  const formData=new FormData(event.target);
+  const action=event.target.dataset.action;
+  try {
+    if(action==='report') {
+      const data=await request('/report?'+new URLSearchParams(formData));
+      const result=document.querySelector('#report-result');
+      if(result) result.innerHTML='<p>Total received: '+esc(data.total)+'</p>'+table(data.rows,[['recorded','Date'],['title','Project'],['amount','Amount']]);
+    } else {
+      state=await request('/change',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(formData),action,skills:formData.getAll('skills')})});
+      if(action==='post') draftBudget=undefined;
+      if(action==='propose') draftNote=undefined;
+      render();
+      notify('Saved.');
+    }
+  } catch(error) {
+    notify(error.message,true);
+  } finally { submit.disabled=false; }
+});
+if (location.protocol==='file:' || location.port==='5500') {
+  nav.style.display='none';
+  document.querySelector('#browse').disabled=true;
+  notify('Start the Node.js app server to load projects and use the workspace.',true);
+  screen.innerHTML=card('Run AI Freelance Desk','<p>In VS Code, open Terminal and run <code>node server.mjs</code>. Then open the address printed in the terminal.</p><p><a href="http://127.0.0.1:8787/" style="color:var(--mint)">Open the default app address</a></p>');
+} else {
+  request('/data').then(data=>{state=data;render()}).catch(error=>notify(error.message,true));
+}
+</script>
+</html>
+
+
+
+
+

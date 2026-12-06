@@ -1,0 +1,14 @@
+{
+  "name": "ai-freelance-desk",
+  "version": "1.0.0",
+  "description": "A local English web app and SQL database for a fictional AI freelance marketplace.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.1"
+  }
+}
